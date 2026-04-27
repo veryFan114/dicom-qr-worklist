@@ -1,0 +1,66 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: dicom-qr-worklist
+
+  # Primary DataSource (Oracle) - HikariCP
+  datasource:
+    primary:
+      hikari:
+        driver-class-name: oracle.jdbc.OracleDriver
+        jdbc-url: jdbc:oracle:thin:@localhost:1521:ORCL
+        username: dicom
+        password: dicom
+        minimum-idle: 5
+        maximum-pool-size: 20
+        connection-timeout: 30000
+        idle-timeout: 600000
+        max-lifetime: 1800000
+        pool-name: PrimaryHikariPool
+
+    # Secondary DataSource (Oracle) - HikariCP - for read/write separation
+    secondary:
+      hikari:
+        driver-class-name: oracle.jdbc.OracleDriver
+        jdbc-url: jdbc:oracle:thin:@localhost:1521:ORCL
+        username: dicom_read
+        password: dicom_read
+        minimum-idle: 3
+        maximum-pool-size: 10
+        connection-timeout: 30000
+        idle-timeout: 600000
+        max-lifetime: 1800000
+        pool-name: SecondaryHikariPool
+
+# MyBatis-Plus Configuration
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.dicom.worklist.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# DICOM QR Worklist Configuration
+dicom:
+  qr:
+    # DICOM AE Title
+    ae-title: DICOM_QR_WORKLIST
+    # Port for receiving DICOM connections
+    port: 11112
+    # Connection timeout (ms)
+    connection-timeout: 30000
+    # Accept timeout (ms)
+    accept-timeout: 60000
+    # Storage directory for DICOM files
+    storage-path: D:/dicom/worklist/storage
+    # Max pdu length
+    max-pdu-length: 262144

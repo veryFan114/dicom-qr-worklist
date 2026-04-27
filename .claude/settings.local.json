@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(export JAVA_HOME=\"C:/Program Files/Java/jdk8u482-b08\")",
+      "Bash(D:/apache-maven-3.9.5/bin/mvn.cmd -version)",
+      "Bash(D:/apache-maven-3.9.5/bin/mvn.cmd clean:*)",
+      "Bash(curl -s \"https://repo1.maven.org/maven2/org/dcm4che/dcm4che-core/maven-metadata.xml\")",
+      "WebSearch",
+      "Bash(curl -s \"https://search.maven.org/solrsearch/select?q=a:dcm4che-core&rows=5&wt=json\")",
+      "Bash(curl -s \"https://search.maven.org/solrsearch/select?q=dcm4che&rows=10&wt=json\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d.get\\(''''response'''',{}\\).get\\(''''docs'''',[]\\), indent=2\\)\\)\")",
+      "Bash(curl -s \"https://search.maven.org/solrsearch/select?q=g:org.dcm4che*&rows=20&wt=json\")",
+      "Bash(curl:*)",
+      "Bash(D:/apache-maven-3.9.5/bin/mvn.cmd package:*)",
+      "Bash(ls:*)"
+    ]
+  },
+  "language": "chinese"
+}

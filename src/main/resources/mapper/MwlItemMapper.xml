@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dicom.worklist.mapper.MwlItemMapper">
+
+    <resultMap id="BaseResultMap" type="com.dicom.worklist.entity.MwlItem">
+        <id column="id" property="id" />
+        <result column="sop_instance_uid" property="sopInstanceUid" />
+        <result column="scheduled_station_ae_title" property="scheduledStationAeTitle" />
+        <result column="scheduled_procedure_step_start_date" property="scheduledProcedureStepStartDate" />
+        <result column="scheduled_procedure_step_start_time" property="scheduledProcedureStepStartTime" />
+        <result column="scheduled_procedure_step_end_time" property="scheduledProcedureStepEndTime" />
+        <result column="scheduled_procedure_step_description" property="scheduledProcedureStepDescription" />
+        <result column="scheduled_procedure_step_location" property="scheduledProcedureStepLocation" />
+        <result column="scheduled_procedure_step_id" property="scheduledProcedureStepId" />
+        <result column="modality" property="modality" />
+        <result column="requested_procedure_id" property="requestedProcedureId" />
+        <result column="requested_procedure_description" property="requestedProcedureDescription" />
+        <result column="requested_procedure_priority" property="requestedProcedurePriority" />
+        <result column="patient_id" property="patientId" />
+        <result column="patient_name" property="patientName" />
+        <result column="patient_birth_date" property="patientBirthDate" />
+        <result column="patient_sex" property="patientSex" />
+        <result column="patient_age" property="patientAge" />
+        <result column="patient_weight" property="patientWeight" />
+        <result column="accession_number" property="accessionNumber" />
+        <result column="referring_physician_name" property="referringPhysicianName" />
+        <result column="study_instance_uid" property="studyInstanceUid" />
+        <result column="order_number" property="orderNumber" />
+        <result column="study_date" property="studyDate" />
+        <result column="study_time" property="studyTime" />
+        <result column="performing_physician_name" property="performingPhysicianName" />
+        <result column="deleted" property="deleted" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+    </resultMap>
+
+    <!-- Query MWL items with filtering -->
+    <select id="queryMwlItems" resultMap="BaseResultMap">
+        SELECT * FROM mwl_item
+        WHERE deleted = 0
+        <if test="patientId != null and patientId != ''">
+            AND patient_id = #{patientId}
+        </if>
+        <if test="accessionNumber != null and accessionNumber != ''">
+            AND accession_number = #{accessionNumber}
+        </if>
+        <if test="modality != null and modality != ''">
+            AND modality = #{modality}
+        </if>
+        <if test="scheduledStationAeTitle != null and scheduledStationAeTitle != ''">
+            AND scheduled_station_ae_title = #{scheduledStationAeTitle}
+        </if>
+        <if test="startDate != null and startDate != ''">
+            AND scheduled_procedure_step_start_date &gt;= #{startDate}
+        </if>
+        <if test="endDate != null and endDate != ''">
+            AND scheduled_procedure_step_start_date &lt;= #{endDate}
+        </if>
+        ORDER BY scheduled_procedure_step_start_date, scheduled_procedure_step_start_time
+    </select>
+
+</mapper>
